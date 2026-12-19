@@ -23,12 +23,16 @@ const MENU = [
 (async () => {
   if (!/^\w+$/.test(db.database)) throw new Error('DB_NAME can only have letters, numbers and _');
 
-  const conn = await mysql.createConnection({
+  const options = {
     host: db.host, port: db.port, user: db.user, password: db.password, multipleStatements: true,
-  });
+  };
+  if (process.env.DATABASE_URL) options.database = db.database;
+  const conn = await mysql.createConnection(options);
 
-  await conn.query(`CREATE DATABASE IF NOT EXISTS \`${db.database}\``);
-  await conn.query(`USE \`${db.database}\``);
+  if (!process.env.DATABASE_URL) {
+    await conn.query(`CREATE DATABASE IF NOT EXISTS \`${db.database}\``);
+    await conn.query(`USE \`${db.database}\``);
+  }
   await conn.query(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'));
 
   const [[{ n }]] = await conn.query('SELECT COUNT(*) AS n FROM menu_items');
