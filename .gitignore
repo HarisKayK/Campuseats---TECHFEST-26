@@ -1,0 +1,15 @@
+# dependencies (huge, and anyone can recreate them with npm install)
+node_modules/
+
+# secrets: your DB password and JWT secret must never be on GitHub
+.env
+.env.*
+!.env.example
+
+# logs and system/editor junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
