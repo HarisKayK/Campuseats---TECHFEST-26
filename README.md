@@ -4,6 +4,8 @@
 
 A canteen ordering app. Students order food online, the kitchen prepares it and marks it ready for pickup.
 
+**Live demo:** https://campuseats.ethiodeploy.app
+
 ## MEMBERS:
 
 1. Syed Haris Kakakhel (Lead developer)
